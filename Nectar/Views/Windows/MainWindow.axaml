@@ -1,0 +1,119 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:windows="clr-namespace:Nectar.ViewModels.Windows"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="Nectar.Views.Windows.MainWindow"
+        x:DataType="windows:MainWindowViewModel"
+        Title="MainWindow">
+    
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0" Grid.Column="0" Background="WhiteSmoke"
+                Margin="5" CornerRadius="10">
+            <Grid ColumnDefinitions="Auto, *">
+                <StackPanel Grid.Column="0" Orientation="Horizontal">
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenMyProfilePage}">
+                            <TextBlock Text="Мой профиль"
+                                       Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenEmployeesPage}"
+                            IsVisible="{Binding AuthIsAdmin}">
+                        <TextBlock Text="Сотрудники"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenProductControlPage}"
+                            IsVisible="{Binding AuthIsAdmin}">
+                        <TextBlock Text="Товары"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenCreateOrderPage}"
+                            IsVisible="{Binding AuthIsGarcon}">
+                        <TextBlock Text="Создать заказ"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenOrdersForGarcon}"
+                            IsVisible="{Binding AuthIsGarcon}">
+                        <TextBlock Text="Заказы официанта"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding OpenOrdersForCook}"
+                            IsVisible="{Binding AuthIsCook}">
+                        <TextBlock Text="Заказы повара"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding GenerateSalesReport}"
+                            IsVisible="{Binding AuthIsAdmin}">
+                        <TextBlock Text="Отчёт о заказах"
+                                   Foreground="Black"/>
+                    </Button>
+                    
+                    <Button HorizontalContentAlignment="Center" 
+                            VerticalContentAlignment="Center"
+                            HorizontalAlignment="Stretch"
+                            Height="30" Margin="5"
+                            Background="NavajoWhite"
+                            Command="{Binding GenerateRevenueReport}"
+                            IsVisible="{Binding AuthIsAdmin}">
+                        <TextBlock Text="Отчёт о выручке"
+                                   Foreground="Black"/>
+                    </Button>
+                </StackPanel>
+                
+                <Button Grid.Column="1" 
+                        Command="{Binding LogoutCommand}" 
+                        HorizontalAlignment="Right" Margin="5">
+                    <TextBlock Text="Выход"
+                               Foreground="Black"/>
+                </Button>
+            </Grid>
+        </Border>
+        
+        <Border Grid.Row="1" Margin="5" CornerRadius="10"
+                Background="#4F537C" Opacity="0.4"/>
+        <TransitioningContentControl Grid.Row="1" Margin="5" Padding="5"
+                                     Background="Transparent"
+                                     Content="{Binding SelectedPageItem}" />
+    </Grid>
+</Window>

@@ -1,0 +1,79 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Nectar.ViewModels.Pages"
+             xmlns:converters="clr-namespace:Nectar.Converters"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Nectar.Views.Pages.ProductControlPageView"
+             x:DataType="vm:ProductControlPageViewModel"
+             x:Name="ThisPage">
+             
+    <UserControl.Resources>
+        <converters:ByteArrayToImageConverter x:Key="BytesToImageConverter"/>
+    </UserControl.Resources>
+    
+    <Grid RowDefinitions="Auto, *">
+        <Border Grid.Row="0">
+            <StackPanel Orientation="Horizontal">
+                <StackPanel>
+                    <Button Command="{Binding SelectImageCommand}" 
+                            CornerRadius="50" Height="100" Width="100"
+                            Background="Transparent" Margin="10">
+                        <Panel>
+                            <Border Background="LightGray"
+                                    CornerRadius="50" Margin="0">
+                                <TextBlock Text="☕"
+                                           FontSize="40"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                                    
+                            <Border ClipToBounds="True" CornerRadius="50">
+                                <Image Source="{Binding CurrentPhoto.Preview}"
+                                       Stretch="UniformToFill"
+                                       IsVisible="{Binding HasPhoto}"/>
+                            </Border>
+                        </Panel>
+                    </Button>    
+                </StackPanel>
+                <StackPanel>
+                    <TextBox Watermark="Название" Text="{Binding Name}" VerticalAlignment="Center" Margin="5"/>
+                    <TextBox Watermark="Цена" Text="{Binding Price}" VerticalAlignment="Center" Margin="5"/>
+                    <Button Content="Создать" Command="{Binding CreateProduct}" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        
+        <Border Grid.Row="1">
+            <DataGrid ItemsSource="{Binding Products}">
+                <DataGrid.Columns>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Source="{Binding Photo.FileData, 
+                                    Converter={StaticResource BytesToImageConverter}}"
+                                       MaxHeight="30"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        Height="30" Background="Transparent"
+                                        Command="{Binding ElementName=ThisPage, Path=DeleteProduct}" 
+                                        CommandParameter="{Binding }"
+                                        CornerRadius="50">
+                                    <Image Source="/Assets/delete.png"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

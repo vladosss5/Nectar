@@ -1,0 +1,95 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:Nectar.ViewModels.Pages"
+             xmlns:converters="clr-namespace:Nectar.Converters"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Nectar.Views.Pages.OrdersForGarconPageView"
+             x:DataType="vm:OrdersForGarconPageViewModel"
+             x:Name="ThisPage">
+    
+    <UserControl.Resources>
+        <converters:EnumDisplayConverter x:Key="EnumDisplayConverter"/>
+    </UserControl.Resources>
+    
+    <Grid RowDefinitions="Auto, *" ColumnDefinitions="*, *">
+        <!-- ГОТОВЫЕ -->
+        <Border Grid.Row="0" Grid.Column="0" 
+                HorizontalAlignment="Stretch" 
+                VerticalAlignment="Center"
+                Background="White"
+                Margin="5" Padding="10"
+                CornerRadius="10">
+            <TextBlock Text="Готовые" HorizontalAlignment="Center"/>
+        </Border>
+        
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="White"
+                Margin="5" Padding="10" CornerRadius="10">
+            <DataGrid ItemsSource="{Binding ReadyOrders}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Номер" FontSize="20" Binding="{Binding Number}"/>
+                    <DataGridTextColumn Header="Стол" FontSize="20" Binding="{Binding Place}"/>
+                    <DataGridTextColumn Header="Статус" FontSize="20" 
+                                        Binding="{Binding Status, 
+                                        Converter={StaticResource EnumDisplayConverter}, 
+                                        Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Сумма ₽" FontSize="20" Binding="{Binding Price}"/>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        Height="30" Background="Transparent"
+                                        Command="{Binding ElementName=ThisPage, Path=OpenInfo}" 
+                                        CommandParameter="{Binding }"
+                                        CornerRadius="50">
+                                    <Image Source="/Assets/edit.png"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+        
+        <!-- ОПЛАЧЕННЫЕ -->
+        <Border Grid.Row="0" Grid.Column="1" 
+                HorizontalAlignment="Stretch" 
+                VerticalAlignment="Center"
+                Background="White"
+                Margin="5" Padding="10"
+                CornerRadius="10">
+            <TextBlock Text="Оплаченные" HorizontalAlignment="Center"/>
+        </Border>
+        
+        <Border Grid.Row="1" Grid.Column="1"
+                Background="White"
+                Margin="5" Padding="10" CornerRadius="10">
+            <DataGrid ItemsSource="{Binding PaidOrderPerShift}">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Номер" Binding="{Binding Number}"/>
+                    <DataGridTextColumn Header="Стол" Binding="{Binding Place}"/>
+                    <DataGridTextColumn Header="Статус" 
+                                        Binding="{Binding Status, 
+                                        Converter={StaticResource EnumDisplayConverter}, 
+                                        Mode=OneWay}"/>
+                    <DataGridTextColumn Header="Сумма ₽" Binding="{Binding Price}"/>
+                    <DataGridTemplateColumn>
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button HorizontalAlignment="Center" VerticalAlignment="Center"
+                                        Height="30" Background="Transparent"
+                                        Command="{Binding ElementName=ThisPage, Path=OpenInfo}" 
+                                        CommandParameter="{Binding }"
+                                        CornerRadius="50">
+                                    <Image Source="/Assets/edit.png"/>
+                                </Button>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+    </Grid>
+</UserControl>

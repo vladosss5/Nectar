@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nectar", "Nectar\Nectar.csproj", "{9C7515E9-612F-4466-BECE-5E6FF5A5484F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nectar.Core", "Nectar.Core\Nectar.Core.csproj", "{74B8607A-D1C3-4251-B17C-FEC7BAC900D9}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Nectar.Data", "Nectar.Data\Nectar.Data.csproj", "{045E3563-1BEB-4374-8A65-D0DDAA55C29E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{9C7515E9-612F-4466-BECE-5E6FF5A5484F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9C7515E9-612F-4466-BECE-5E6FF5A5484F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9C7515E9-612F-4466-BECE-5E6FF5A5484F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9C7515E9-612F-4466-BECE-5E6FF5A5484F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{74B8607A-D1C3-4251-B17C-FEC7BAC900D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{74B8607A-D1C3-4251-B17C-FEC7BAC900D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{74B8607A-D1C3-4251-B17C-FEC7BAC900D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{74B8607A-D1C3-4251-B17C-FEC7BAC900D9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{045E3563-1BEB-4374-8A65-D0DDAA55C29E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{045E3563-1BEB-4374-8A65-D0DDAA55C29E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{045E3563-1BEB-4374-8A65-D0DDAA55C29E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{045E3563-1BEB-4374-8A65-D0DDAA55C29E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
