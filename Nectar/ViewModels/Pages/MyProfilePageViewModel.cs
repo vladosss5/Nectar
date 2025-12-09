@@ -96,10 +96,9 @@ public class MyProfilePageViewModel : PageViewModelBase
 
         CurrentPerson.PasswordHash = newPasswordHash.Hash;
         CurrentPerson.Salt = newPasswordHash.Salt;
-        
-        _context.Entry(CurrentPerson).Property(x => x.PasswordHash).IsModified = true;
-        _context.Entry(CurrentPerson).Property(x => x.Salt).IsModified = true;
-        
+
+
+        _context.Update(CurrentPerson);
         await _context.SaveChangesAsync();
         
         await MessageBoxManager
